@@ -1,0 +1,5 @@
+hospital.db
+.venv/
+frontend/node_modules/
+backend/app/__pycache__/
+frontend/.angular/

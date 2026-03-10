@@ -1,0 +1,59 @@
+<main class="page">
+  <header class="topbar">
+    <div>
+      <h1>Patient Outcome Categorizer</h1>
+      <p>Drag patients from the right lane into one of the four categories on the left.</p>
+    </div>
+    <div class="actions">
+      <label class="file-picker">
+        <input type="file" accept=".csv,text/csv" (change)="onFileSelected($event)" />
+        <span>{{ selectedFile?.name || 'Choose CSV' }}</span>
+      </label>
+      <button type="button" class="secondary" (click)="importCsv()" [disabled]="isLoading">Import CSV</button>
+      <button type="button" (click)="save()" [disabled]="isLoading">Save</button>
+    </div>
+  </header>
+
+  <section class="lanes">
+    <div class="left-lane">
+      <h2>Categories</h2>
+      <div class="category-grid">
+        <article class="drop-card" *ngFor="let bucket of categories">
+          <h3>{{ bucket.title }}</h3>
+          <div
+            class="drop-zone"
+            cdkDropList
+            [id]="bucketDropId(bucket.key)"
+            [cdkDropListData]="bucket.patients"
+            [cdkDropListConnectedTo]="connectedDropLists"
+            (cdkDropListDropped)="drop($event)"
+          >
+            <div class="patient-card" *ngFor="let patient of bucket.patients" cdkDrag>
+              <strong>{{ patient.name }}</strong>
+              <span>{{ patient.surgical_operation }}</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <aside class="right-lane">
+      <h2>Patients</h2>
+      <div
+        class="drop-zone"
+        cdkDropList
+        id="unassigned-list"
+        [cdkDropListData]="unassignedPatients"
+        [cdkDropListConnectedTo]="connectedDropLists"
+        (cdkDropListDropped)="drop($event)"
+      >
+        <div class="patient-card" *ngFor="let patient of unassignedPatients" cdkDrag>
+          <strong>{{ patient.name }}</strong>
+          <span>{{ patient.surgical_operation }}</span>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <p class="message" *ngIf="saveMessage">{{ saveMessage }}</p>
+</main>

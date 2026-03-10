@@ -1,0 +1,178 @@
+.page {
+  padding: 1rem;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.file-picker {
+  position: relative;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.65rem 0.95rem;
+  font-weight: 600;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.file-picker input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.25rem;
+  background: linear-gradient(120deg, #2a7f62, #3f9f7f);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: linear-gradient(120deg, #456f89, #5f8fab);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.lanes {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+.left-lane,
+.right-lane {
+  background: color-mix(in srgb, var(--panel) 90%, #e5efe8);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.9rem;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.drop-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem;
+}
+
+.drop-zone {
+  min-height: 180px;
+  max-height: 62vh;
+  overflow-y: auto;
+  background: #f8fbf8;
+  border: 1px dashed #c0d1c8;
+  border-radius: 10px;
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.drop-zone::-webkit-scrollbar {
+  width: 8px;
+}
+
+.drop-zone::-webkit-scrollbar-thumb {
+  background: #b8c9bf;
+  border-radius: 999px;
+}
+
+.patient-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: white;
+  border: 1px solid #d8e5dd;
+  border-radius: 9px;
+  padding: 0.55rem;
+  cursor: move;
+}
+
+.patient-card span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.message {
+  margin-top: 0.8rem;
+}
+
+.cdk-drag-preview {
+  border: 1px solid #adc3b8;
+  border-radius: 9px;
+  background: white;
+  padding: 0.55rem;
+}
+
+.cdk-drop-list-dragging .patient-card:not(.cdk-drag-placeholder) {
+  transition: transform 160ms ease;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    flex-direction: column;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+
+  .lanes {
+    grid-template-columns: 1fr;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+}
