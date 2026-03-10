@@ -1,4 +1,4 @@
-# Patient Categorization Demo
+# Hospital Data Tracking System
 
 This project contains:
 
